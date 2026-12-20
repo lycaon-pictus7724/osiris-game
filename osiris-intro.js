@@ -1,10 +1,9 @@
-/* オシリス復活の旅: 導入ストーリー画面 */
+/* オシリス復活の旅: 導入ストーリー画面。開始ボタンを押した時だけ参加記録を保存する。 */
 (() => {
   'use strict';
-  // 発見QR (?part=01..14) から開いたときには、導入を割り込ませません。
   const params = new URLSearchParams(location.search);
-  if (params.has('part') || params.has('demo')) return;
-
+  // 開始用QRのみで導入を表示。パーツQRや主催者用テストでは割り込まない。
+  if (params.get('osiris_entry') !== 'begin' || params.has('part') || params.has('demo')) return;
   const initialize = () => {
     if (document.getElementById('osiris-story-intro')) return;
     const style = document.createElement('style');
@@ -51,7 +50,18 @@
     const previousFocus = document.activeElement;
     start.focus();
     start.addEventListener('click', () => {
+      try {
+        localStorage.setItem('osiris_game_started_v1','yes');
+        if (localStorage.getItem('osiris_game_started_v1') !== 'yes') throw new Error('Cannot store start');
+      } catch(e) {
+        alert('このブラウザーでは開始記録を保存できません。通常のブラウザーで開き直してみてください。');
+        return;
+      }
       overlay.remove(); style.remove();
+      // 開始パラメーターを除去して通常のゲーム画面へ。過去の収集記録は保持する。
+      const url = new URL(location.href);
+      url.searchParams.delete('osiris_entry');
+      history.replaceState(history.state,'',url.pathname+url.search+url.hash);
       if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === 'function') previousFocus.focus();
     });
     overlay.addEventListener('keydown', (event) => {
