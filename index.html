@@ -42,4 +42,4 @@ function collect(n){if(!started())return false;if(!Number.isInteger(n)||n<1||n>1
 if(test&&started()){byId('demo').hidden=false;names.forEach((name,i)=>{let b=document.createElement('button');b.type='button';b.dataset.try=i+1;b.textContent=String(i+1).padStart(2,'0');b.title=name;b.addEventListener('click',()=>collect(i+1));byId('demoBtns').append(b)});byId('reset').addEventListener('click',()=>{if(!confirm('この端末の発見記録をすべて消しますか？'))return;found.clear();save();render()})}
 render();const raw=params.get('part');if(raw!==null){if(/^\d{1,2}$/.test(raw)&&collect(Number(raw))){ }else{byId('msg').textContent='このQRコードは無効です';byId('sub').textContent='施設の案内を確認してください。'}}if(!store)byId('sub').textContent='注意：この環境では進行状況を保存できません。';
 })();
-</script><script src="./osiris-reset-button.js" defer></script><script src="./osiris-intro.js" defer></script><script src="./osiris-ending.js" defer></script></body></html>
+</script><script src="./osiris-reset-button.js" defer></script><script src="./osiris-intro.js" defer></script><script src="./osiris-ending.js?v=2" defer></script></body></html>
